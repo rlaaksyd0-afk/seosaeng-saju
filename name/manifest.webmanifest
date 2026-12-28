@@ -1,0 +1,31 @@
+{
+ "id": "/seosaeng-saju/name/",
+ "name": "서생도령작명",
+ "short_name": "서생도령작명",
+ "description": "사주로 짓는 나만의 아호",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#080a14",
+ "theme_color": "#080a14",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
