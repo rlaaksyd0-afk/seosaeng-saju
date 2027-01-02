@@ -59,7 +59,7 @@ body.wiz .lang{position:fixed;z-index:7;top:max(12px,env(safe-area-inset-top));l
 <div id="out" hidden><section id="top8" class="top8"></section><section id="read"></section><section id="pick"></section>
 <div id="inst" hidden><button type="button"></button></div><button type="button" class="ghost" id="again"></button><p id="foot" style="color:var(--soft);font-size:14.5px;margin-top:20px"></p></div>
 </main>
-<script src="js/lunar.js"></script><script src="js/places.js"></script><script src="js/saju.js"></script><script src="js/front.js"></script><script src="js/read.js"></script>
+<script src="js/lunar.js"></script><script src="js/places.js"></script><script src="js/saju.js"></script><script src="js/front.js"></script><script src="js/read.js"></script><script src="js/ji.js"></script>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥',SK='갑을병정무기경신임계',BK='자축인묘진사오미신유술해',BE=[4,2,0,0,2,1,1,2,3,3,2,4],EL=['목','화','토','금','수'];
 const j=(w,p)=>{const b=(w.charCodeAt(w.length-1)-44032)%28>0,[x,y]=p.split('/');return w+(b?x:y)};
@@ -85,7 +85,7 @@ const timeOk=()=>$('notime').checked||/^\d\d:\d\d/.test($('time').value);
 function err(s){$('err').textContent=s;$('err').hidden=!s;return!s}
 function read(){const s=date(),t=X[LG];if(!err(!s?t.e1:!timeOk()?t.e2:''))return false;const tm=/^(\d\d):(\d\d)/.exec($('time').value),nt=$('notime').checked,[tz,lon]=PLACES[$('country').value][$('city').value],r=Saju.compute({...s,hh:tm?+tm[1]:12,mm:tm?+tm[2]:0,tz,lon,noTime:nt,late:'same'});R={P:r.pillars,an:Saju.analyse(r.pillars),nt};return true}
 function draw(){const t=P8[LG],{P,an}=R,nm=esc($('name').value.trim()),rd=(k,v)=>LG==='ko'?(k?BK:SK)[v]:LG==='en'?ROM((k?BK:SK)[v]):'',cell=(k,v,e,me)=>`<div class="t e${e}${me?' me8':''}"><span class="han">${(k?BR:ST)[v]}</span>${[rd(k,v),t.e[e]].filter(Boolean).join('<br>')}${me?`<em>${t.me}</em>`:''}</div>`,q=`<div class="t no"><span class="han">?</span>${t.no}${/ko|en/.test(LG)?'<br>&nbsp;':''}</div>`;
- $('top8').innerHTML=`<h2>${LG==='ko'?t.h(nm?nm+' 님':'손님'):t.h(nm)}</h2><div class="pil">${[3,2,1,0].map(i=>`<div><b>${t.c[i]}</b>${P[i]?cell(0,P[i].s,P[i].s>>1,i===2)+cell(1,P[i].b,BE[P[i].b]):q+q}<small>${t.r[i]}</small></div>`).join('')}</div><p class="cnt">${an.count.map((n,i)=>`<span><i class="dot e${i}" aria-hidden="true"></i>${t.e[i]} ${t.k(n)}</span>`).join('')}</p><p>${t.p}${R.nt?' '+t.n:''}</p>`;$('out').hidden=false;tell();pick()}
+ $('top8').innerHTML=`<h2>${LG==='ko'?t.h(nm?nm+' 님':'손님'):t.h(nm)}</h2><div class="pil">${[3,2,1,0].map(i=>`<div><b>${t.c[i]}</b>${P[i]?cell(0,P[i].s,P[i].s>>1,i===2)+cell(1,P[i].b,BE[P[i].b]):q+q}<small>${t.r[i]}</small></div>`).join('')}</div><p class="cnt">${an.count.map((n,i)=>`<span><i class="dot e${i}" aria-hidden="true"></i>${t.e[i]} ${t.k(n)}</span>`).join('')}</p><p>${t.p}${R.nt?' '+t.n:''}</p>`;$('out').hidden=false;tell();if(LG==='ko')JI.run($('read'),$('top8'));pick()}
 // 겉에 없는 기운이 지장간에 숨어 있는지. k: 제목, h: 숨어 있음, n: 속에도 없음, c: 숨은 것이 필요한 기운일 때
 const HIDE=['89','975','420','01','194','462','253','315','486','67','734','408'].map(x=>[...x].map(Number)); // 여기, 중기, 정기 (갑 0 … 계 9)
 const HD={ko:{k:'겉에 보이지 않는 기운',c:e=>`필요한 기운이라서, 아호에 <b>${e}</b> 기운의 한자를 넣어 더해 드려요.`,h:(e,a)=>`<b>${j(e,'은/는')}</b> 겉에는 없지만 <b>${a}</b>의 아래 글자 속에 들어 있어요(지장간). 아주 없는 것은 아니고, 평소에 잘 드러나지 않는 힘이에요.`,n:e=>`<b>${j(e,'은/는')}</b> 글자 속에도 숨어 있지 않아요. 그래서 사람이나 생활 습관으로 채워 주면 좋아요.`},
