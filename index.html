@@ -199,7 +199,7 @@ const HARD=5,MILD=3; // 무작위 생일 점수 분포로 정함: 고생은 상�
 
 
 function script(){const{P,an,stars,grp,il,gods}=R,st=T.stem[P[2].s],x=ILJU[il],n=gods.find(q=>q.i===2).g,w=gods.find(q=>q.i===1&&q.k==='b').g,top=grp.indexOf(Math.max(...grp)),s=[...stars.filter(x=>x.good).slice(0,2),...stars.filter(x=>!x.good).slice(0,2)],kn=[...new Set(R.rel.map(x=>x.name))];
- const e=EASY,gr=(i,k)=>gods.find(q=>q.i===i&&q.k===k).g>>1,L=[[1,'서생',`어서 오세요, ${who()}. 태어난 날에 담긴 이야기를 쉬운 말로 들려 드릴게요.`],[2,'서생',`${e.who[P[2].s][0]}. ${REAL.ko.who[P[2].s][0].split('. ')[0].replace(/\.$/,'')}.`],[3,'만순',`속마음은 이래요. ${e.heart[gr(2,'b')][0]}.`],[3,'만순',`${e.arm[G(w)][0]}! ${REAL.ko.arm[w][0].split('. ')[0].replace(/\.$/,'')}.`],[5,'만순',`딸랑! 이 ${CAT[an.need[0]]} 방울 보이세요? 손님께 힘이 되는 색이에요.`],[4,'서생','이제 아래에서 궁금한 질문을 눌러 보세요. 짧은 답부터 먼저 보여 드려요.']];
+ const e=EASY,gr=(i,k)=>gods.find(q=>q.i===i&&q.k===k).g>>1,L=[[1,'서생',`어서 오세요, ${who()}. 태어난 날에 담긴 이야기를 쉬운 말로 들려 드릴게요.`],[2,'서생',`${e.who[P[2].s][0]}. ${REAL.ko.who[P[2].s][R.an.strong?0:1][0].split('. ')[0].replace(/\.$/,'')}.`],[3,'만순',`속마음은 이래요. ${e.heart[gr(2,'b')][0]}.`],[3,'만순',`${e.arm[G(w)][0]}! ${REAL.ko.arm[w][0].split('. ')[0].replace(/\.$/,'')}.`],[5,'만순',`딸랑! 이 ${CAT[an.need[0]]} 방울 보이세요? 손님께 힘이 되는 색이에요.`],[4,'서생','이제 아래에서 궁금한 질문을 눌러 보세요. 짧은 답부터 먼저 보여 드려요.']];
  lines=L;pgi=0;page()}
 const old=()=>{const s=R.s,u=new Date(),a=u.getFullYear()-s.y-((u.getMonth()+1)*100+u.getDate()<s.m*100+ +s.d?1:0);return a};
 
@@ -216,7 +216,7 @@ function page(){const[m,w,t]=lines[pgi];$('me').lastElementChild.src=`img/cat${R
 function contact(){const v=i=>$(i).value;$('cmsg').textContent=`안녕하세요, 사주풀이 페이지를 보고 내년 운세와 대운 유료 풀이를 문의드려요.\n이름: ${v('name').trim()||'(적어 주세요)'}\n성별: ${R.sex==='f'?'여성':'남성'}\n생년월일: ${['양력','음력','음력 윤달'][$('cal').selectedIndex]} ${v('y')}년 ${v('m')}월 ${v('d')}일\n태어난 시각: ${R.nt?'모름':v('time')} (${v('city')})${[['job','하는 일'],['love','연애'],['worry','요즘 고민']].filter(([i])=>v(i)).map(([i,l])=>`\n${l}: ${v(i)}`).join('')}\n궁금한 점: `}
 const WB=(t,z)=>`<p class="ev"><b>사주 근거</b>${[t[0],t[2]&&t[2].replace(/그래서 /g,'')].filter(Boolean).join(' ')}${z?` <small>(${z})</small>`:''}</p>`;
 // 강점, 약점, 해결 방법. 글은 js/real.js
-const FX=(k,i,...x)=>{const t=REAL[LG],q=t[k][i];const e=x.filter(Boolean).map(y=>`<p>${y}</p>`).join(''),w=k==='who';return`${w?e:''}<dl class="fx">${q.slice(0,2).map((y,n)=>`<dt>${t.L[k][n]}</dt><dd>${y}</dd>`).join('')}</dl>${w?'':e}<p class="try"><b>${t.a}</b><br>${q[2]}</p>`};
+const FX=(k,i,...x)=>{const t=REAL[LG],q=k==='who'?t[k][i][R.an.strong?0:1]:t[k][i];const e=x.filter(Boolean).map(y=>`<p>${y}</p>`).join(''),w=k==='who';return`${w?e:''}<dl class="fx">${q.slice(0,2).map((y,n)=>`<dt>${t.L[k][n]}</dt><dd>${y}</dd>`).join('')}</dl>${w?'':e}<p class="try"><b>${t.a}</b><br>${q[2]}</p>`};
 // 풀이 맨 위에 보이는 여덟 글자 표. 쉬운 말만 쓰고, 자세한 표는 전문 풀이에 있다
 const P8={ko:{h:n=>`${n}의 사주 여덟 글자`,c:['태어난 해','태어난 달','태어난 날','태어난 시'],r:['초년, 집안','청년, 부모와 일','나와 배우자','노년, 자녀'],me:'나',no:'모름',e:['나무','불','흙','쇠','물'],p:'태어난 해, 달, 날, 시가 두 글자씩 모여 여덟 글자가 돼요. 금색 테두리 안의 글자가 바로 <b>나</b>예요.',n:'태어난 시각을 몰라 여섯 글자로 봐요.',k:n=>`${n}개`},
 en:{h:n=>n?`${n}: your eight characters`:'Your eight characters',c:['Year','Month','Day','Hour'],r:['Childhood, family roots','Youth, parents, work','You, your partner','Later life, children'],me:'You',no:'Unknown',e:['Wood','Fire','Earth','Metal','Water'],p:'Your year, month, day and hour of birth give two characters each, eight in all. The one in the gold frame is <b>you</b>.',n:'Without a birth time, we read six characters.',k:n=>n},
@@ -246,7 +246,7 @@ function easy(){const{P,an,gods,grp}=R,E=EASY,d=P[2].s,N=esc(who()),a=old(),g=(i
  let Y0='';
  const W=E.who[d],IT=i=>polS(ILJUTALK[SK[d]+BK[P[2].b]][i].replace(/[^.!?]$/,'$&.'));
  const z3=x=>`${x}(${BK[F.BR.indexOf(x)]})`,bb=i=>z3(F.BR[P[i].b]);
- add('나는 어떤 사람일까요?',W[0],FX('who',d,IT(0))+WB([`태어난 날의 글자가 <b>${full(P[2])}</b>예요. 위 글자 ${F.ST[d]}(${SK[d]})${'459'.includes(d)?'를':'을'} '나'로 보고, 이 글자는 ${EN[me]} 기운이에요.`],`${gk(P[2])} 일주`),'',1);
+ add('나는 어떤 사람일까요?',W[0],FX('who',d,IT(0))+WB([`태어난 날의 글자가 <b>${full(P[2])}</b>예요. 위 글자 ${F.ST[d]}(${SK[d]})${'459'.includes(d)?'를':'을'} '나'로 보고, 이 글자는 ${EN[me]} 기운이에요. 나를 돕는 힘이 ${Math.round(an.support*100)}%라서 힘이 ${an.strong?'센':'약한'} 편으로 읽었어요.`],`${gk(P[2])} 일주, ${an.strong?'신강':'신약'}`),'',1);
  add('남들이 모르는 내 속마음은?',E.heart[n>>1][0],p(`사람들은 ${j(N,'을/를')} <b>${E.face[o>>1]}</b>으로 봐요. 하지만 속은 달라요.`)+FX('heart',n>>1)+WB([`태어난 날의 아래 글자 ${bb(2)}에 '${j(E.plain[G(n)],"'이/'가")} 있어요. 이 자리는 가까운 사람만 아는 모습을 나타내요.`],`일지 ${G(n)}`),'',1);
  const M=E.arm[G(m)];add('내 가장 큰 무기는?',M[0],FX('arm',m)+WB([`태어난 달의 아래 글자 ${bb(1)}에 '${j(E.plain[G(m)],"'이/'가")} 있어요. 여덟 글자 가운데 영향이 가장 큰 자리예요.`],`월지 ${G(m)}`),'',1,'일');
  if(a>=16){const c=early(),PW=[[/연지.*공망/,'집안 어른을 뜻하는 자리가 비어 있어요'],[/월지.*공망/,'부모님을 뜻하는 자리가 비어 있어요'],[/^첫 대운.*(편관|정관)/,'아주 어릴 때 엄한 선생님 같은 기운이 먼저 들어왔어요'],[/첫 대운.*부딪/,'어린 시절의 기운이 집안 자리와 부딪혔어요'],[/재성이 겉/,'아버지를 뜻하는 글자가 겉에 보이지 않아요'],[/인성/,'어머니를 뜻하는 글자가 없거나 힘이 약해요'],[/비겁이 앉아/,'부모님 자리에 나와 같은 글자가 앉아 있어 스스로 서는 힘이 커요'],[/연지와 월지|월지와 나/,'집안 자리의 글자끼리 사이가 편하지 않아요'],[/신약인데/,'어린 몸에 비해 짊어진 책임의 글자가 많아요']],r=[...new Set(c.why.map(t=>(PW.find(([re])=>re.test(t))||[])[1]).filter(Boolean))].slice(0,3);
@@ -319,7 +319,7 @@ function world(){const w=W(),{P,an,gods,grp}=R,d=P[2].s,a=old(),g=(i,k)=>gods.fi
  const add=(q,lead,body,tip,c,ww,mm)=>C.push({w:ww,h:`<details class="q"><summary><small>${q}</small><b>${lead}</b></summary><div>${body}${tip?`<p class="try"><b>${w.tryit}</b><br>${tip}</p>`:''}</div></details>`});
  let Y0='';
  const q=w.q,I=w.who[d],M=w.arm[m],Mo=w.money[top],Wo=w.work[m>>1],pt=(i,x)=>`${w.pos[i]} ${w.god[x]}`;
- add(q[0],I[0],FX('who',d,jo(w.P.ij[R.il][0],w.P.ij[R.il][1]))+wb([jo(w.s1(hj(P[2])),w.cnt(an.count.map((c,i)=>`${EN[i]} ${c}`).join(w.list)))],w.dp(hj(P[2]))),'',1,'');
+ add(q[0],I[0],FX('who',d,jo(w.P.ij[R.il][0],w.P.ij[R.il][1]))+wb([jo(w.s1(hj(P[2])),w.cnt(an.count.map((c,i)=>`${EN[i]} ${c}`).join(w.list)),REAL[LG].sw(Math.round(an.support*100),an.strong))],w.dp(hj(P[2]))),'',1,'');
  add(q[1],w.heart[n>>1][0],p(w.f(w.face[o>>1]))+FX('heart',n>>1)+wb([w.h1(w.plain[o],w.plain[n])],pt(0,o)+w.list+pt(1,n)),'',1,'');
  add(q[2],M[0],FX('arm',m)+wb([w.a1(w.plain[m])],pt(2,m)),'',1,'일');
  if(a>=16){const c=early(),RE=[/연지.*공망/,/월지.*공망/,/^첫 대운.*(편관|정관)/,/첫 대운.*부딪/,/재성이 겉/,/인성/,/비겁이 앉아/,/연지와 월지|월지와 나/,/신약인데/],r=[...new Set(c.why.map(t=>RE.findIndex(re=>re.test(t))).filter(i=>i>=0))].slice(0,3).map(i=>w.pw[i]),cap=t=>t[0].toUpperCase()+t.slice(1);
